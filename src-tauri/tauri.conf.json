@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "identifier": "com.ohclicker.desktop",
   "build": {
-    "frontendDist": "../ohclicker-ui/dist",
+    "frontendDist": "../dist",
     "devUrl": "http://localhost:5173/",
-    "beforeDevCommand": "npm --prefix ohclicker-ui run dev",
-    "beforeBuildCommand": "npm --prefix ohclicker-ui run build"
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
   },
   "app": {
     "windows": [

@@ -16,3 +16,9 @@ OHClicker is an auto-clicker desktop app built with Tauri (Rust backend) and Rea
 
 - **Backend:** Rust, Tauri v2
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS
+
+## Development
+
+Install the JavaScript dependencies from the repository root with `npm install`.
+Start the desktop app with `npm run tauri dev`. To run only the frontend during
+UI development, use `npm run dev`.
