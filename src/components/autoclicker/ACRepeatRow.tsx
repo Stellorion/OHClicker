@@ -1,4 +1,4 @@
-// "Repeat: until stopped / fixed count [n]" row. Used by Click limits and the minimized view.
+// "Repeat: until stopped / fixed count [n]" row used by Click Limits.
 import { ChoiceGroup } from "../common/ChoiceGroup";
 import { Input } from "../common/Input";
 import { useLimits } from "../../hooks/useLimit";

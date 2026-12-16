@@ -1,18 +1,20 @@
-import { ACPage } from "./views/ACPage";
-import { Button } from "./components/common/Button";
-import { Minimize2, Maximize2, MousePointerClick } from "lucide-react";
-import { useUIStore } from "./store/useUIStore";
+import { MousePointerClick } from "lucide-react";
 import { NoticeDialog } from "./components/common/NoticeDialog";
 import { useAppRuntime } from "./hooks/ac/useAppRuntime";
 import { useStartup } from "./hooks/useStartup";
-
-// Main window: header with the Minimized / Advanced switch + the selected view.
+import { ACTimingSection } from "./components/autoclicker/ACTimingSection";
+import { ACBoundariesSection } from "./components/autoclicker/ACBoundariesSection";
+import { ACClickSection } from "./components/autoclicker/ACClickSection";
+import { ACEstimateWidget } from "./components/autoclicker/ACEstimateWidget";
+import { ACHeader } from "./components/autoclicker/ACHeader";
+import { ACHotkeysSection } from "./components/autoclicker/ACHotkeysSection";
+import { ACLimitsSection } from "./components/autoclicker/ACLimitsSection";
+import { ACPositionSection } from "./components/autoclicker/ACPositionSection";
+import { ACOptionsSection } from "./components/autoclicker/options/ACOptionsSection";
+import { ACScreenMapWidget } from "./components/autoclicker/screen-map/ACScreenMapWidget";
 
 /** Root component of the `main` window. */
 export default function App() {
-  const currentMode = useUIStore((state) => state.clickerMode);
-  const setClickerMode = useUIStore((state) => state.setClickerMode);
-
   useAppRuntime(); // backend events + elapsed timer (once for the whole app)
   const ready = useStartup(); // loads saved options + linked profile before showing settings
 
@@ -28,35 +30,26 @@ export default function App() {
               Auto Clicker
             </h2>
           </div>
-
-          <div className="flex bg-app-bg p-1 rounded-lg border border-app-border text-xs font-medium gap-1">
-            <Button
-              onClick={() => setClickerMode("minimized")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all border-0 ${
-                currentMode === "minimized"
-                  ? "bg-app-red text-white shadow-sm"
-                  : "text-app-text-muted hover:text-app-text-primary"
-              }`}
-            >
-              <Minimize2 className="size-3.5" />
-              <span>Minimized</span>
-            </Button>
-            <Button
-              onClick={() => setClickerMode("advanced")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all border-0 ${
-                currentMode === "advanced"
-                  ? "bg-app-red text-white shadow-sm"
-                  : "text-app-text-muted hover:text-app-text-primary"
-              }`}
-            >
-              <Maximize2 className="size-3.5" />
-              <span>Advanced</span>
-            </Button>
-          </div>
         </header>
 
         <section className="flex-1 overflow-y-auto p-6">
-          <ACPage />
+          <div className="flex flex-col-reverse lg:grid lg:grid-cols-5 gap-6 items-stretch">
+            <div className="lg:col-span-3 space-y-6">
+              <ACTimingSection />
+              <ACClickSection />
+              <ACPositionSection />
+              <ACLimitsSection />
+              <ACBoundariesSection />
+            </div>
+
+            <div className="lg:col-span-2 space-y-6">
+              <ACHeader />
+              <ACScreenMapWidget />
+              <ACEstimateWidget />
+              <ACHotkeysSection />
+              <ACOptionsSection />
+            </div>
+          </div>
         </section>
       </main>
       <NoticeDialog />
