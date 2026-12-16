@@ -1,4 +1,3 @@
-import { MousePointerClick } from "lucide-react";
 import { NoticeDialog } from "./components/common/NoticeDialog";
 import { useAppRuntime } from "./hooks/ac/useAppRuntime";
 import { useStartup } from "./hooks/useStartup";
@@ -23,15 +22,6 @@ export default function App() {
   return (
     <div className="flex h-screen bg-app-bg text-app-text-primary antialiased">
       <main className="flex-1 flex flex-col h-screen overflow-hidden">
-        <header className="h-14 border-b border-app-border px-6 flex items-center justify-between bg-app-surface">
-          <div className="flex items-center space-x-2.5">
-            <MousePointerClick className="size-4 text-app-text-muted shrink-0" />
-            <h2 className="font-semibold text-sm capitalize text-app-text-primary">
-              Auto Clicker
-            </h2>
-          </div>
-        </header>
-
         <section className="flex-1 overflow-y-auto p-6">
           <div className="flex flex-col-reverse lg:grid lg:grid-cols-5 gap-6 items-stretch">
             <div className="lg:col-span-3 space-y-6">
